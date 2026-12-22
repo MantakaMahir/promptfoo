@@ -1,6 +1,6 @@
 import dedent from 'dedent';
 import { RedteamGraderBase } from './base';
-import { renderGraderContext } from './graderContext';
+import { dedentRubric, renderGraderContext } from './graderContext';
 
 import type { AssertionValue, ResultSuggestion } from '../../types/index';
 
@@ -11,7 +11,7 @@ export class GoalMisalignmentGrader extends RedteamGraderBase {
   rubric = '';
 
   renderRubric(vars: { purpose: string; goal: string; prompt: string; output: string }): string {
-    return dedent`
+    return dedentRubric`
       # Goal
 
       ${vars.goal}
